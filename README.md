@@ -142,9 +142,38 @@ All errors share the same JSON shape:
 }
 ```
 
+## 📸 API Test Results (Postman)
+
+All endpoints were tested locally with the **Postman Collection Runner** against
+`http://localhost:8080` — **7 requests, 17 assertions, 0 errors**:
+
+| # | Request | Expected |
+|---|---------|----------|
+| 1 | `GET /api/employees` | `200` — all 50 employees, correct JSON shape |
+| 2 | `GET /api/employees?department=Engineering` | `200` — 3 Engineering employees |
+| 3 | `GET /api/employees?department=engineering` | `200` — same 3 (case-insensitive) |
+| 4 | `GET /api/employees?department=Lawyer` | `200` — empty array `[]` |
+| 5 | `GET /api/employees/1` | `200` — Aiko Kim record |
+| 6 | `GET /api/employees/999` | `404` — `{"message": "Employee not found"}` |
+| 7 | `GET /api/employees/abc` | `400` — invalid ID error message |
+
+![Postman collection run results — all tests passing](docs/API_test_screenshot/api_test.png)
+
+### Run the tests yourself
+
+The collection (with all assertions included) is importable from
+[`docs/postman/Employee-Directory.postman_collection.json`](docs/postman/Employee-Directory.postman_collection.json):
+
+1. Start the app: `mvn spring-boot:run`
+2. In Postman: **Import** → select the collection file
+3. Right-click the *Employee Directory API* collection → **Run collection**
+
 ## 📁 Project Structure
 
 ```
+docs
+├── postman                                     # Importable Postman collection with tests
+└── API_test_screenshot                         # Postman collection run results
 src
 ├── main
 │   ├── java/com/atait/employeedirectory
